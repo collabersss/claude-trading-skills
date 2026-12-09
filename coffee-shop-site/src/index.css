@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-milk text-espresso font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { background: #D8C3A5; color: #29211D; }
+  :focus-visible { outline: 2px solid #6B4226; outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28 lg:py-32; }
+  .btn {
+    @apply relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-full px-7 text-[15px] font-semibold
+           transition-all duration-300 ease-out active:scale-[0.97];
+  }
+  .btn-primary { @apply btn bg-coffee text-milk shadow-card hover:bg-espresso hover:shadow-soft hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn border border-espresso/20 text-espresso hover:border-espresso hover:bg-espresso hover:text-milk; }
+  .btn-light { @apply btn border border-milk/40 text-milk hover:bg-milk hover:text-espresso; }
+  .eyebrow { @apply mb-4 inline-flex items-center gap-3 text-sm font-semibold text-coffee; }
+  .eyebrow::before { content: ''; @apply h-px w-8 bg-coffee/60; }
+  .field {
+    @apply w-full rounded-2xl border border-espresso/15 bg-white px-4 py-3.5 text-base text-espresso placeholder:text-espresso/40
+           transition focus:border-coffee focus:outline-none focus:ring-4 focus:ring-coffee/10;
+  }
+  .field-error { @apply border-red-700/70 focus:border-red-700 focus:ring-red-700/10; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* мягкое «зерно» поверх тёмных секций для фактуры */
+.grain::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
